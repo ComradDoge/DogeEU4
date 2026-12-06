@@ -276,6 +276,7 @@ maz_v2_fealty = {
 					custom_trigger_tooltip = {
 						tooltip = maz_poland_gone_tt
 						NOT = { exists = POL }
+						NOT = { exists = PLC }
 					}
 					custom_trigger_tooltip = {
 						tooltip = maz_kept_the_oath_tt
@@ -391,6 +392,7 @@ maz_v2_fealty = {
 					custom_trigger_tooltip = {
 						tooltip = maz_poland_gone_tt
 						NOT = { exists = POL }
+						NOT = { exists = PLC }
 					}
 					custom_trigger_tooltip = {
 						tooltip = maz_kept_the_oath_tt
@@ -1032,22 +1034,44 @@ maz_v5 = {
 
 		# Chelm is the Crown's at the start: a loyal vassal may instead build Belz up (or claim Chelm as a fief, DST_Mazovia_fiefs_gui.txt)
 		trigger = {
-			1940 = {
-				owned_by = ROOT
-				NOT = { local_autonomy = 25 }
-			}
-			OR = {
-				4538 = {
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				AND = {
-					custom_trigger_tooltip = {
-						tooltip = maz_chelm_with_the_crown_tt
-						4538 = { maz_held_by_crown_trigger = { who = ROOT } }
-						maz_loyal_vassal_trigger = yes
-					}
+			if = { # same AI route as maz_belz_fief: POL's EE tree takes Belz from an AI Mazovia
+				limit = {
+					ai = yes
 					1940 = {
-						development = 15
+						OR = {
+							owned_by = POL
+							owned_by = PLC
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = maz_belz_with_the_crown_tt
+					1940 = {
+						OR = {
+							owned_by = POL
+							owned_by = PLC
+						}
+					}
+				}
+			}
+			else = {
+				1940 = {
+					owned_by = ROOT
+					NOT = { local_autonomy = 25 }
+				}
+				OR = {
+					4538 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					AND = {
+						custom_trigger_tooltip = {
+							tooltip = maz_chelm_with_the_crown_tt
+							4538 = { maz_held_by_crown_trigger = { who = ROOT } }
+							maz_loyal_vassal_trigger = yes
+						}
+						1940 = {
+							development = 15
+						}
 					}
 				}
 			}
@@ -1055,8 +1079,11 @@ maz_v5 = {
 
 		effect = {
 			1940 = {
-				add_base_tax = 2
-				add_base_production = 1
+				if = {
+					limit = { owned_by = ROOT }
+					add_base_tax = 2
+					add_base_production = 1
+				}
 			}
 			custom_tooltip = " "
 			give_claims = { area = red_ruthenia_area }

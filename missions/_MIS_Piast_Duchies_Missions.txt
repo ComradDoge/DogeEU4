@@ -1,5 +1,6 @@
 # Piast duchies - the Seniorate
-# One tree for the five Polish successor states (WPK, MAZ, KJW, MPK, KRA). Slot 5 is left to generic missions.
+# One tree for the five Polish successor states (WPK, MAZ, KJW, MPK, KRA). Slot 5 holds copies of the generic
+# European missions (gen_europe): generic series never show beside tagged ones.
 # Shattered starts only (is_piast_duchy_trigger).
 # Column 1 swaps per duchy (its identity and its route to the Seniorate). Columns 2 to 4 are shared.
 # Seniorate: decisions/_DST_PiastSeniorate_Decisions.txt, common/scripted_triggers/DST_Piast_triggers.txt,
@@ -643,7 +644,7 @@ piast_c1_mpk = {
 				option_2 = "
 					add_stability_or_adm_power = yes
 					add_years_of_income = -0.1
-					capital_scope = {
+					262 = {
 						add_province_modifier = {
 							name = mpk_wawel_chapter_modifier
 							duration = -1
@@ -1145,13 +1146,16 @@ piast_c2 = {
 		}
 
 		effect = {
-			every_owned_province = {
-				limit = {
-					culture = polish
-					region = poland_region
-					NOT = { is_core = ROOT }
+			custom_tooltip = piast_crown_of_the_boleslaws_cores_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture = polish
+						region = poland_region
+						NOT = { is_core = ROOT }
+					}
+					add_core = ROOT
 				}
-				add_core = ROOT
 			}
 			add_prestige_or_monarch_power = { amount = 25 }
 			custom_tooltip = " "
@@ -1501,6 +1505,65 @@ piast_c4 = {
 				duration = -1
 			}
 			add_years_of_income = 0.5
+		}
+	}
+}
+
+# Copies of gen_europe (01_Generic_European_Missions.txt) under our own ids: a generic series does not show for a
+# country that has tagged series, so slot 5 would otherwise stay empty. Keep in step with gen_europe.
+piast_c5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		is_piast_duchy_trigger = yes
+	}
+
+	piast_gen_trade_node = {
+		icon = mission_war_chest
+		position = 1
+		required_missions = { }
+
+		trigger = {
+			home_trade_node = {
+				highest_value_trade_node = yes
+				is_strongest_trade_power = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = gen_eur_trade_node_mod
+				duration = 7300
+			}
+			add_prestige_or_monarch_power = { amount = 30 }
+		}
+	}
+
+	piast_gen_defender_faith = {
+		icon = mission_european_church
+		position = 2
+		required_missions = { }
+
+		trigger = {
+			NOT = { current_age = age_of_discovery }
+			is_defender_of_faith = yes
+			religious_unity = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = gen_eur_defender
+				duration = 5475
+			}
+			define_advisor = {
+				type = theologian
+				skill = 3
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
 		}
 	}
 }

@@ -339,6 +339,14 @@ country_event = {
 
 		ai_chance = { factor = 1 }
 
+		trigger = {
+			any_subject_country = {
+				capital_scope = {
+					region = low_countries_region
+				}
+			}
+		}
+
 		custom_tooltip = ME_BUR_ANNEX_LOW_COUNTRIES_BIG_PENALTY
 		hidden_effect = {
 			every_subject_country = {
@@ -358,6 +366,55 @@ country_event = {
 				}
 			}
 		}
+	}
+
+	option = { # No Low Countries subject (the shattered start): the land is already ours, so bind it closer
+		name = ME_Burgundy_Events.14.c
+
+		ai_chance = { factor = 1 }
+
+		trigger = {
+			NOT = {
+				any_subject_country = {
+					capital_scope = {
+						region = low_countries_region
+					}
+				}
+			}
+		}
+
+		custom_tooltip = ME_BUR_BIND_LOW_COUNTRIES_TT
+		hidden_effect = {
+			country_event = { id = ME_Burgundy_Events.27 }
+		}
+	}
+}
+
+# Fate of the Netherlands, option c: the province loop runs here so tooltips never re-run it
+country_event = {
+	id = ME_Burgundy_Events.27
+	title = ME_Burgundy_Events.14.t
+	desc = ME_Burgundy_Events.14.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		every_owned_province = {
+			limit = {
+				region = low_countries_region
+			}
+			if = {
+				limit = { NOT = { is_core = ROOT } }
+				add_core = ROOT
+			}
+			add_local_autonomy = -25
+		}
+	}
+
+	option = {
+		name = ME_Burgundy_Events.14.c
 	}
 }
 

@@ -368,7 +368,7 @@ ME_bur_1 = {
 				NOT = {
 					has_great_project = {
 						type = gme_the_bock
-						tier = 3
+						tier = 2
 					}
 				}
 			}
@@ -390,7 +390,7 @@ ME_bur_1 = {
 				}
 				has_great_project = {
 					type = gme_the_bock
-					tier = 3
+					tier = 2
 				}
 			}
 		} 
@@ -1178,6 +1178,10 @@ ME_bur_3 = {
 					has_country_flag = me_bur_burgundian_inheritance_mission
 				}
 				NOT = { current_age = age_of_discovery }
+				custom_trigger_tooltip = { # Shattered: the Burgundian Inheritance only happens in the vanilla bookmark
+					tooltip = ME_BUR_SHATTERED_NO_INHERITANCE_TT
+					NOT = { started_in = 1444.11.9 }
+				}
 			}
 		} 
 
@@ -1492,6 +1496,20 @@ ME_bur_3 = {
 						months = 600
 					}
 					custom_tooltip = ME_BUR_CRUSADE_TOOLTIP
+				"
+				second_custom_tooltip = ME_BUR_IF_OSM_EXISTS
+				second_limit = "
+					NOT = { exists = TUR }
+					exists = OSM
+					OSM = { NOT = { religion_group = christian } }
+				"
+				second_effect = "
+					add_casus_belli = {
+						target = OSM
+						type = cb_crusade_against_ottomans
+						months = 600
+					}
+					custom_tooltip = ME_BUR_CRUSADE_OSM_TOOLTIP
 				"
 			}
 		} 
@@ -2149,6 +2167,10 @@ ME_bur_4 = {
 					tooltip = ME_BUR_DEALT_WITH_BI
 					has_country_flag = me_bur_burgundian_inheritance_mission
 				}
+				custom_trigger_tooltip = { # Shattered: the Burgundian Inheritance only happens in the vanilla bookmark
+					tooltip = ME_BUR_SHATTERED_NO_INHERITANCE_TT
+					NOT = { started_in = 1444.11.9 }
+				}
 			}
 			is_subject = no
 			total_development = 350
@@ -2595,10 +2617,35 @@ ME_bur_5 = {
 				type = cb_burgundian_campaign
 				months = 600
 			}
-			add_casus_belli = {
-				target = FRA
-				type = cb_burgundian_campaign
-				months = 600
+			if = {
+				limit = { exists = FRA }
+				add_casus_belli = {
+					target = FRA
+					type = cb_burgundian_campaign
+					months = 600
+				}
+			}
+			else_if = { # Shattered start: no France, so the campaign goes against whoever holds Paris
+				limit = {
+					183 = {
+						NOT = { owned_by = ROOT }
+						owner = { NOT = { is_subject_of = ROOT } }
+					}
+				}
+				custom_tooltip = ME_BUR_CAMPAIGNS_PARIS_TT
+				hidden_effect = {
+					183 = {
+						owner = {
+							ROOT = {
+								add_casus_belli = {
+									target = PREV
+									type = cb_burgundian_campaign
+									months = 600
+								}
+							}
+						}
+					}
+				}
 			}
 			custom_tooltip = " "
 			custom_tooltip = ME_BUR_CAMPAIGNS_REWARD_FOR_DIFFERENT_TARGET
