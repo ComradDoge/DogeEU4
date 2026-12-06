@@ -10,6 +10,7 @@ on_startup = {
 		dse_druidism_religious_events.1 # Druid decision
 		ai_ruler_powerpoint_events.1 # 1 and 3 handles the minimum 3/3/3 for rulers and heir
 		ai_ruler_powerpoint_events.3
+		occ_events.19 # Occitania: Paratge reform matches the government type
 	}
 
 	every_province = {
@@ -32,6 +33,16 @@ on_startup = {
 		}
 	}
 	onstartup_set_variable_values_effect = yes
+	# Strategic resources: first run, or first load of a save from before the current system (on_startup also fires on load)
+	tge_resource_system_init = yes
+}
+
+# Strategic resources: humans every month, AI every year. tge_recalc_country also covers subjects.
+on_monthly_pulse = {
+	if = {
+		limit = { ai = no }
+		tge_recalc_and_notify = yes
+	}
 }
 
 # country
@@ -50,8 +61,15 @@ on_religion_change = {
 	religion_idea_changer_sunni_to_x = yes
 	religion_idea_changer_shia_to_x = yes
 	religion_idea_changer_druze_to_x = yes
+	religion_idea_changer_kemet_to_x = yes
 
 	religion_convert_effect_everything = yes
+
+	# Kemetism: patron god favour ends when leaving the faith
+	if = {
+		limit = { NOT = { religion = egyptian_religion } }
+		kemet_patron_favour_clear = yes
+	}
 }
 
 on_new_monarch = {
@@ -83,6 +101,18 @@ on_monarch_death = {
 		country_event = { id = dse_monarchy_system.1 }
 		country_event = { id = dse_monarchy_system.2 }
 		country_event = { id = dse_monarchy_system.3 }
+	}
+
+	# Kemetism: The Last Journey, a day later so the successor holds the throne
+	if = {
+		limit = {
+			religion = egyptian_religion
+			government = monarchy
+		}
+		country_event = {
+			id = kemet_events.37
+			days = 1
+		}
 	}
 }
 
@@ -169,18 +199,9 @@ on_buy_religious_reform = {
 
 # country (country annexing, root = target)
 on_diplomatic_annex = {
-	# Trade Goods Expanded
-	FROM = {
-		update_goods_subjects_province = { GOODS = copper }
-		update_goods_subjects_province = { GOODS = tin }
-		update_goods_subjects_province = { GOODS = iron }
-		update_goods_subjects_province = { GOODS = zinc }
-		update_goods_subjects_province = { GOODS = lead }
-		update_goods_subjects_province = { GOODS = glass }
-		#update_goods_subjects_province = { GOODS = tobacco }
-		#update_goods_subjects_province = { GOODS = cocoa }
-	}
-
+	# Strategic resources
+	tge_request_recalc = yes
+	FROM = { tge_request_recalc = yes }
 }
 
 on_siege_won_province = {
@@ -192,5 +213,98 @@ on_siege_won_province = {
 on_siege_lost_province = {
 	events = {
 		dse_meta_specialsettings_fortsiege_mechanic.1
+	}
+}
+
+# country, ROOT = winner, FROM = loser
+# Piast duchies: the Senior Duke loses the title to a duchy that beats it; the winner takes it a day later if it holds a seat
+on_war_won = {
+	if = {
+		limit = {
+			is_piast_duchy_trigger = yes
+			FROM = {
+				has_country_flag = piast_senior_duke
+			}
+		}
+		FROM = {
+			piast_vacate_seniorate_effect = yes
+			# The loser can't claim the title back by decision for 10 years (piast_claim_seniorate)
+			clr_country_flag = piast_seniorate_lost_in_war
+			set_country_flag = piast_seniorate_lost_in_war
+			country_event = { id = piast_events.4 }
+		}
+		country_event = {
+			id = piast_events.10
+			days = 1
+		}
+	}
+}
+
+# country
+on_yearly_pulse = {
+	events = {
+		piast_events.9 # Seniorate check (Piast duchies)
+	}
+	# Strategic resources (AI; humans recalculate monthly)
+	if = {
+		limit = {
+			ai = yes
+			is_subject = no
+		}
+		tge_recalc_country = yes
+	}
+}
+
+# Occitania: keep the Paratge reform in step with the government type (occ_events.19)
+on_government_change = {
+	if = {
+		limit = {
+			OR = {
+				tag = OCC
+				has_reform = occ_paratge_monarchy
+				has_reform = occ_consular_republic
+			}
+			is_revolutionary = no
+		}
+		country_event = { id = occ_events.19 }
+	}
+}
+
+# province, FROM = previous owner
+# Kemetism: a patron god's House site changing hands re-checks both sides (DST_Kemet_scripted_effects.txt)
+on_province_owner_change = {
+	if = {
+		limit = {
+			OR = {
+				province_id = 360
+				province_id = 4320
+				province_id = 1231
+				province_id = 4319
+				province_id = 4323
+				province_id = 361
+				province_id = 359
+				province_id = 2317
+				province_id = 2318
+			}
+		}
+		owner = { kemet_patron_favour_refresh = yes }
+		FROM = { kemet_patron_favour_refresh = yes }
+	}
+}
+
+# THIS = Province. The Einherjar: first Caroleans of a Norse-faith country (dse_norse_religious_events.11)
+on_carolean_raised = {
+	if = {
+		limit = {
+			owner = {
+				religion = norse_pagan_reformed
+				NOT = { has_country_flag = dse_norse_einherjar_flag }
+			}
+		}
+		set_province_flag = dse_norse_einherjar_muster_flag
+		owner = {
+			set_country_flag = dse_norse_einherjar_flag
+			country_event = { id = dse_norse_religious_events.11 }
+		}
 	}
 }

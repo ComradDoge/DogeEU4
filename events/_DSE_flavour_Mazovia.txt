@@ -1,0 +1,608 @@
+# Mazovia on the vanilla map (MAZ as the Crown's vassal)
+# Missions: missions/_DST_Mazovia_Missions.txt (options mirror the mission previews)
+# Branch flags set by .1: maz_crown_fealty / maz_crown_candidacy
+
+namespace = maz_events
+
+# The Piotrkow Offer (maz_the_piotrkow_offer). Humans reach it through Select Current Mission Branch
+# (EE_select_current_branch) with only the previewed option; the AI gets it straight from the mission.
+country_event = {
+	id = maz_events.1
+	title = maz_events.1.t
+	desc = maz_events.1.d
+	picture = DIPLOMACY_SIGNING_eventPicture
+	goto = capital
+	major = yes
+
+	is_triggered_only = yes
+
+	option = { # Kneel to the Jagiellon
+		name = maz_events.1.a
+		trigger = {
+			NOT = { has_country_flag = maz_preview_candidacy }
+		}
+		custom_tooltip = maz_crown_fealty_tt
+		custom_tooltip = maz_crown_no_annex_tt
+		hidden_effect = {
+			set_country_flag = maz_crown_fealty
+			clr_country_flag = maz_preview_fealty
+			change_variable = { # creates the blood counter at 0 so its tooltips have a value (an unset variable logs "Unknown text property")
+				which = maz_crown_blood
+				value = 0
+			}
+			swap_non_generic_missions = yes
+		}
+		# Humans only (like the annexation block): the AI stays an ordinary vassal that leaves the fighting to Poland
+		if = {
+			limit = {
+				ai = no
+				is_subject_of = POL
+			}
+			custom_tooltip = maz_sworn_duchy_tt
+			hidden_effect = {
+				POL = {
+					create_subject = {
+						subject_type = maz_sworn_duchy
+						subject = ROOT
+						keep_liberty_desire = yes
+						message = no
+					}
+				}
+			}
+		}
+		add_legitimacy_or_mil_power = { amount = 10 republican_tradition = 5 }
+		add_liberty_desire = -25
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.25
+				liberty_desire = 50
+			}
+		}
+	}
+	option = { # Take the lords at their word
+		name = maz_events.1.b
+		trigger = {
+			NOT = { has_country_flag = maz_preview_fealty }
+		}
+		custom_tooltip = maz_crown_candidacy_tt
+		hidden_effect = {
+			set_country_flag = maz_crown_candidacy
+			clr_country_flag = maz_preview_candidacy
+			swap_non_generic_missions = yes
+		}
+		add_prestige_or_monarch_power = { amount = 15 }
+		add_liberty_desire = 15
+		if = {
+			limit = {
+				exists = POL
+			}
+			POL = {
+				add_opinion = {
+					who = ROOT
+					modifier = maz_rival_for_the_crown
+				}
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				liberty_desire = 50
+			}
+		}
+	}
+}
+
+# The Mazovian Election (mission maz_the_mazovian_election): the Sejm elects the Mazovian duke king of the Crown.
+# Everything happens in maz_election_effect (common/scripted_effects/DST_Mazovia_scripted_effects.txt)
+country_event = {
+	id = maz_events.20
+	title = maz_events.20.t
+	desc = maz_events.20.d
+	picture = ELECTION_REPUBLICAN_eventPicture
+	goto = capital
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { # The crown comes to Warszawa
+		name = maz_events.20.a
+		custom_tooltip = maz_election_tt
+		maz_election_effect = yes
+	}
+}
+
+# The Crown Treasurer's clerk checks our muster rolls. Sent by maz_send_clerk_effect after a forged roll
+# (Mazovia options in events/ArmyProfessionalism.txt, common/scripted_effects/DST_Mazovia_scripted_effects.txt)
+country_event = {
+	id = maz_events.10
+	title = maz_events.10.t
+	desc = maz_events.10.d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		maz_can_forge_rolls_trigger = yes
+		check_variable = {
+			which = maz_forged_rolls
+			value = 1
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = maz_clerk_coming
+		}
+	}
+
+	option = { # Pay him to lose the ledger: the forged count stays, so the next clerk is as likely
+		name = maz_events.10.a
+		add_years_of_income = -0.5
+		custom_tooltip = maz_clerk_bribe_tt
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = { # Hang a quartermaster: the forged blood is struck off, not below 0
+		name = maz_events.10.b
+		custom_tooltip = maz_clerk_hang_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = {
+						which = maz_crown_blood
+						which = maz_forged_blood
+					}
+				}
+				subtract_variable = {
+					which = maz_crown_blood
+					which = maz_forged_blood
+				}
+			}
+			else = {
+				set_variable = {
+					which = maz_crown_blood
+					value = 0
+				}
+			}
+			maz_forged_rolls_reset_effect = yes
+			country_event = { id = maz_events.97 } # re-price the fiefs (hidden event: not run for tooltips)
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = { # Swear to it on our oath: the blood stays, Poland trusts us less
+		name = maz_events.10.c
+		trigger = {
+			overlord = {
+				has_opinion = {
+					who = ROOT
+					value = 100
+				}
+			}
+		}
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = maz_false_muster_rolls
+			}
+		}
+		custom_tooltip = maz_clerk_sworn_tt
+		hidden_effect = {
+			maz_forged_rolls_reset_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+#### 5-year pulse events about blood for the Crown (on_five_year_pulse_4 in common/on_actions/DST_Mazovia_on_actions.txt).
+# A sworn Mazovia only, each at most once every 30 years (maz_pulse_event_ready_trigger). Options that pad the blood go through
+# maz_forge_rolls_effect, so they count as forged rolls and may bring the clerk (maz_events.10).
+
+# Widows at Krakow: men entered as fallen are alive at home, and their wives claim the dead men's wages. Needs a forged roll
+country_event = {
+	id = maz_events.11
+	title = maz_events.11.t
+	desc = maz_events.11.d
+	picture = MARCHING_PEASANTS_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		maz_pulse_event_ready_trigger = { flag = maz_widows_at_krakow }
+		check_variable = {
+			which = maz_forged_rolls
+			value = 1
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = maz_widows_at_krakow
+			set_country_flag = maz_widows_at_krakow
+		}
+	}
+
+	option = { # Pay them ourselves: costs money, adds no risk
+		name = maz_events.11.a
+		add_years_of_income = -0.5
+		custom_tooltip = maz_widows_paid_tt
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = { # Let Krakow pay: more forged blood
+		name = maz_events.11.b
+		maz_forge_rolls_effect = { blood = 500 rolls = 1 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = { # Strike the husbands from the rolls: lose blood, not below 0, the forged count starts over
+		name = maz_events.11.c
+		custom_tooltip = maz_widows_struck_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = {
+						which = maz_crown_blood
+						value = 1000
+					}
+				}
+				subtract_variable = {
+					which = maz_crown_blood
+					value = 1000
+				}
+			}
+			else = {
+				set_variable = {
+					which = maz_crown_blood
+					value = 0
+				}
+			}
+			maz_forged_rolls_reset_effect = yes
+			country_event = { id = maz_events.97 } # re-price the fiefs (hidden event: not run for tooltips)
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Fallen at Grunwald: the petty nobles claim ancestors who fell in 1410
+country_event = {
+	id = maz_events.12
+	title = maz_events.12.t
+	desc = maz_events.12.d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		maz_pulse_event_ready_trigger = { flag = maz_fallen_at_grunwald }
+	}
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = maz_fallen_at_grunwald
+			set_country_flag = maz_fallen_at_grunwald
+		}
+	}
+
+	option = { # Enter them all: forged blood, the nobles are pleased
+		name = maz_events.12.a
+		maz_forge_rolls_effect = { blood = 1500 rolls = 2 }
+		add_estate_nobles_loyalty_effect = yes
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = { # Only the parish books: real blood, no clerk, the nobles are offended
+		name = maz_events.12.b
+		maz_add_true_blood_effect = { blood = 500 }
+		reduce_estate_nobles_loyalty_effect = yes
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = { # Sell letters of service: money, no blood
+		name = maz_events.12.c
+		add_years_of_income = 0.5
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Chronicler of Krakow: Jan Dlugosz (canon of Krakow, wrote his Annals from about 1455 until his death in 1480) asks how Mazovia
+# served the Crown. Outside those years an unnamed canon asks
+country_event = {
+	id = maz_events.13
+	title = maz_events.13.t
+	desc = {
+		trigger = {
+			is_year = 1455
+			NOT = { is_year = 1481 }
+		}
+		desc = maz_events.13.d_dlugosz
+	}
+	desc = {
+		trigger = {
+			OR = {
+				NOT = { is_year = 1455 }
+				is_year = 1481
+			}
+		}
+		desc = maz_events.13.d
+	}
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		maz_pulse_event_ready_trigger = { flag = maz_chronicler_of_krakow }
+	}
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = maz_chronicler_of_krakow
+			set_country_flag = maz_chronicler_of_krakow
+		}
+	}
+
+	option = { # Honest accounts: Poland's opinion
+		name = maz_events.13.a
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = maz_honest_chronicle
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = { # Pay him to write us larger: prestige and forged blood
+		name = maz_events.13.b
+		add_years_of_income = -0.25
+		add_prestige_or_monarch_power = { amount = 15 }
+		maz_forge_rolls_effect = { blood = 1000 rolls = 1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Ice on the Vistula: a winter drill on the river ice ends in drowning. Both options lose the men
+country_event = {
+	id = maz_events.14
+	title = maz_events.14.t
+	desc = maz_events.14.d
+	picture = LAND_MILITARY_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		maz_pulse_event_ready_trigger = { flag = maz_ice_on_the_vistula }
+	}
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = maz_ice_on_the_vistula
+			set_country_flag = maz_ice_on_the_vistula
+		}
+	}
+
+	option = { # Report them as fallen for the Crown: forged blood
+		name = maz_events.14.a
+		add_yearly_manpower = -0.25
+		maz_forge_rolls_effect = { blood = 500 rolls = 1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = { # Bury them with honours and drill on land: army tradition
+		name = maz_events.14.b
+		add_yearly_manpower = -0.25
+		add_army_tradition_or_mil_power = { amount = 10 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+}
+
+# Re-price the fiefs after a claim or an offer of land. A hidden event, not the effect itself: the province buttons
+# (common/custom_gui/DST_Mazovia_fiefs_gui.txt) are re-evaluated for their tooltips, and a re-pricing inside them ran
+# has_terrain without a province scope on every redraw (384,000 error.log lines in one session, 2026-11-16)
+country_event = {
+	id = maz_events.97
+	title = maz_events.97.t
+	desc = maz_events.97.d
+	picture = COURT_eventPicture
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = maz_fiefs_unlocked }
+			maz_fief_prices_refresh_effect = { who = ROOT }
+		}
+	}
+
+	option = {
+		name = maz_events.97.a
+	}
+}
+
+# Blood for the Crown, battle settlement (maz_add_crown_blood_effect schedules it the day after a battle):
+# our share of the side's losses = pending x our regiments / allied regiments in the battle province (maz_crown_blood_battle_share_effect)
+country_event = {
+	id = maz_events.98
+	title = maz_events.98.t
+	desc = maz_events.98.d
+	picture = BATTLE_eventPicture
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		log = "MAZ crown blood: side lost [Root.maz_pending_blood.GetValue], our regiments [Root.maz_battle_own.GetValue] of [Root.maz_battle_side.GetValue] on our side"
+		# Blood only counts from battles with at least 4 Mazovian regiments (no blood from token stacks)
+		if = {
+			limit = {
+				check_variable = {
+					which = maz_battle_own
+					value = 4
+				}
+			}
+			multiply_variable = {
+				which = maz_pending_blood
+				which = maz_battle_own
+			}
+			divide_variable = {
+				which = maz_pending_blood
+				which = maz_battle_side
+			}
+		}
+		else = {
+			set_variable = {
+				which = maz_pending_blood
+				value = 0
+			}
+		}
+		change_variable = {
+			which = maz_crown_blood
+			which = maz_pending_blood
+		}
+		log = "MAZ crown blood: [Root.GetName] adds [Root.maz_pending_blood.GetValue], total now [Root.maz_crown_blood.GetValue]"
+		set_variable = {
+			which = maz_pending_blood
+			value = 0
+		}
+		set_variable = {
+			which = maz_battle_own
+			value = 0
+		}
+		set_variable = {
+			which = maz_battle_side
+			value = 0
+		}
+		clr_country_flag = maz_blood_settling
+		if = {
+			limit = { has_country_flag = maz_fiefs_unlocked }
+			maz_fief_prices_refresh_effect = { who = ROOT }
+		}
+	}
+
+	option = {
+		name = maz_events.98.a
+	}
+}
+
+# DEV: blood for the Crown (Fiefs of the Crown testing). Console: event maz_events.99
+# Every option except the last one re-opens the event, so the total can be adjusted in steps
+country_event = {
+	id = maz_events.99
+	title = maz_events.99.t
+	desc = maz_events.99.d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+
+	# Probe: does army_size count men (drops after a battle, with decimals) or only regiments? If men, a before/after
+	# snapshot can measure Mazovia's own losses exactly
+	immediate = {
+		hidden_effect = {
+			export_to_variable = {
+				which = maz_dev_army_size
+				value = trigger_value:army_size
+			}
+		}
+	}
+
+	option = { # +1000
+		name = maz_events.99.a
+		change_variable = {
+			which = maz_crown_blood
+			value = 1000
+		}
+		maz_dev_blood_after_change_effect = yes
+	}
+	option = { # +10000
+		name = maz_events.99.b
+		change_variable = {
+			which = maz_crown_blood
+			value = 10000
+		}
+		maz_dev_blood_after_change_effect = yes
+	}
+	option = { # -1000, not below 0
+		name = maz_events.99.c
+		if = {
+			limit = {
+				check_variable = {
+					which = maz_crown_blood
+					value = 1000
+				}
+			}
+			subtract_variable = {
+				which = maz_crown_blood
+				value = 1000
+			}
+		}
+		else = {
+			set_variable = {
+				which = maz_crown_blood
+				value = 0
+			}
+		}
+		maz_dev_blood_after_change_effect = yes
+	}
+	option = { # reset to 0
+		name = maz_events.99.g
+		set_variable = {
+			which = maz_crown_blood
+			value = 0
+		}
+		maz_dev_blood_after_change_effect = yes
+	}
+	option = { # Fealty (drops Candidacy and the preview, swaps the slot 2 series) + fiefs unlocked
+		name = maz_events.99.e
+		clr_country_flag = maz_crown_candidacy
+		clr_country_flag = maz_preview_fealty
+		clr_country_flag = maz_preview_candidacy
+		set_country_flag = maz_crown_fealty
+		swap_non_generic_missions = yes
+		change_variable = { # creates the blood counter at 0 so its tooltips have a value (an unset variable logs "Unknown text property")
+			which = maz_crown_blood
+			value = 0
+		}
+		clr_country_flag = maz_fealty_broken
+		set_country_flag = maz_fiefs_unlocked
+		maz_dev_blood_after_change_effect = yes
+	}
+	option = { # Coronation test: Fealty, 120000 blood and a fresh coronation window. No Election: no inheritance, no tag change
+		name = maz_events.99.h
+		maz_coronation_reset_effect = yes
+		clr_country_flag = maz_crown_candidacy
+		clr_country_flag = maz_preview_fealty
+		clr_country_flag = maz_preview_candidacy
+		set_country_flag = maz_crown_fealty
+		swap_non_generic_missions = yes
+		clr_country_flag = maz_fealty_broken
+		set_variable = {
+			which = maz_crown_blood
+			value = 120000
+		}
+		maz_coronation_open_effect = yes
+	}
+	option = { # done
+		name = maz_events.99.f
+	}
+}

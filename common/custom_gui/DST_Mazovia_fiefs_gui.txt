@@ -1,0 +1,147 @@
+# Mazovia on the vanilla map: Fiefs of the Crown province buttons (interface/provinceview.gui, pattern: DST_druid_groves_gui.txt)
+# ROOT = the province, FROM = the viewing country. Effects and prices: common/scripted_effects/DST_Mazovia_scripted_effects.txt
+# All three sit in the same spot and never show on the same province
+
+# Claim a province of the Crown or its subjects as a fief, once maz_fiefs_of_the_crown is done. Prices are refreshed monthly
+# and whenever our blood changes (maz_fief_prices_refresh_effect)
+custom_button = {
+	name = maz_fief_claim_gui_name
+	tooltip = maz_fief_claim_gui_tt
+	potential = {
+		FROM = {
+			has_country_flag = maz_fiefs_unlocked
+			NOT = { OR = { tag = POL tag = PLC } } # an elected Mazovia, or one that formed Poland, is the Crown itself
+		}
+		has_province_flag = maz_fief_priced
+		maz_fief_eligible_trigger = { who = FROM }
+	}
+	trigger = {
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_still_sworn_tt
+			FROM = {
+				maz_crown_subject_trigger = yes
+				NOT = { has_country_flag = maz_fealty_broken }
+			}
+		}
+		# No claims in wartime: no land taken from under a siege or an occupation
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_we_at_peace_tt
+			FROM = { is_at_war = no }
+		}
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_owner_at_peace_tt
+			owner = { is_at_war = no }
+		}
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_affordable_tt
+			has_province_flag = maz_fief_affordable
+		}
+	}
+	effect = {
+		custom_tooltip = maz_fief_claim_spend_tt
+		tooltip = {
+			cede_province = FROM
+			add_core = FROM
+		}
+		custom_tooltip = maz_fief_homage_tt
+		tooltip = {
+			maz_fief_homage_effect = { who = FROM }
+		}
+		hidden_effect = {
+			maz_fief_grant_province_effect = { who = FROM }
+		}
+	}
+}
+
+# Offer conquered land to the Crown for 250 blood per development: always less than claiming it back costs
+custom_button = {
+	name = maz_fief_offer_gui_name
+	tooltip = maz_fief_offer_gui_tt
+	potential = {
+		owned_by = FROM
+		FROM = {
+			has_country_flag = maz_crown_fealty
+			NOT = { has_country_flag = maz_fealty_broken }
+			maz_crown_subject_trigger = yes
+		}
+		NOT = { is_core = FROM }
+	}
+	trigger = {
+		controlled_by = FROM
+		is_capital = no
+	}
+	effect = {
+		if = { # the Crown: Poland, or the Commonwealth it became
+			limit = {
+				FROM = { is_subject_of = PLC }
+			}
+			cede_province = PLC
+			add_core = PLC
+		}
+		else = {
+			cede_province = POL
+			add_core = POL
+		}
+		custom_tooltip = maz_fief_offer_gain_tt
+		# 250 per development, worked out on the province and added to our blood through a same-named province variable
+		hidden_effect = {
+			export_to_variable = {
+				which = maz_crown_blood
+				value = development
+			}
+			multiply_variable = {
+				which = maz_crown_blood
+				value = 250
+			}
+			FROM = {
+				change_variable = {
+					which = maz_crown_blood
+					which = PREV
+				}
+				if = {
+					limit = { has_country_flag = maz_fiefs_unlocked }
+					country_event = { id = maz_events.97 } # re-pricing in a hidden event: not run for this button's tooltip
+				}
+			}
+		}
+	}
+}
+
+# A province of the Crown or its subjects that can never be claimed, with the reasons (always disabled)
+custom_button = {
+	name = maz_fief_excluded_gui_name
+	tooltip = maz_fief_excluded_gui_tt
+	potential = {
+		FROM = {
+			has_country_flag = maz_fiefs_unlocked
+			NOT = { OR = { tag = POL tag = PLC } } # an elected Mazovia, or one that formed Poland, is the Crown itself
+		}
+		NOT = { owned_by = FROM }
+		owner = {
+			OR = {
+				tag = POL
+				is_subject_of = POL
+				tag = PLC
+				is_subject_of = PLC
+			}
+		}
+		NOT = { maz_fief_eligible_trigger = { who = FROM } }
+	}
+	trigger = {
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_not_capital_tt
+			NOT = { maz_in_owner_capital_area_trigger = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_not_coronation_tt
+			NOT = { province_id = 262 }
+			NOT = { province_id = 4526 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = maz_fief_not_colony_tt
+			is_city = yes
+		}
+	}
+	effect = {
+	}
+}
