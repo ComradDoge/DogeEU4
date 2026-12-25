@@ -1,3 +1,5 @@
+# Adds a 'stay away' penalty to provinces at war. AI armies go to the LOWEST score, so factor < 1 attracts and factor > 1 repels.
+# Only recalculated yearly, or when wars or provinces change: use lasting conditions, go easy on short-lived ones like sieges.
 province = {
     war = {
         active = {
@@ -23,6 +25,9 @@ province = {
                     has_terrain = hills
                     has_terrain = mountain
                     has_terrain = highlands
+                    has_terrain = jungle
+                    has_terrain = marsh
+                    has_terrain = coastal_desert
                 }
             }
             modifier = {
@@ -36,6 +41,54 @@ province = {
                 factor = 1.5
 				is_in_capital_area = no
 			}
+            # Active sieges, ours or theirs
+            modifier = {
+                factor = 0.5
+                has_siege = yes
+            }
+            # Retake own occupied provinces
+            modifier = {
+                factor = 0.5
+                owned_by = ROOT
+                NOT = { controlled_by = ROOT }
+            }
+            # Own capital first
+            modifier = {
+                factor = 0.5
+                owned_by = ROOT
+                is_capital = yes
+                NOT = { controlled_by = ROOT }
+            }
+            # Retake subjects' occupied provinces
+            modifier = {
+                factor = 0.7
+                owner = { is_subject_of = ROOT }
+                controller = { war_with = ROOT }
+            }
+            # Enemy land we have a core or claim on
+            modifier = {
+                factor = 0.7
+                owner = { war_with = ROOT }
+                NOT = { controlled_by = ROOT }
+                OR = {
+                    is_core = ROOT
+                    is_claim = ROOT
+                }
+            }
+            # Enemy capitals
+            modifier = {
+                factor = 0.8
+                owner = { war_with = ROOT }
+                is_capital = yes
+                NOT = { controlled_by = ROOT }
+            }
+            # Enemy islands are a distraction
+            modifier = {
+                factor = 1.25
+                owner = { war_with = ROOT }
+                island = yes
+                is_in_capital_area = no
+            }
         }
     }
 }
