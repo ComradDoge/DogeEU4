@@ -7,6 +7,7 @@
 <h1>DD/MM/YYYY</h1>
 
 - Tweaks to AI war logic and its calculations on when to join a fight.
+- Idea-picking logic for AI now has more factors added to make it more varied.
 
  <!-- Todo -->
 <br/>
