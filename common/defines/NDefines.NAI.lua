@@ -183,7 +183,7 @@ NDefines.NAI.ARMY_BUDGET_FRACTION = 10.0 -- AI will spend a maximum of this frac
 	-- ARMY_BUDGET_FRACTION = 0.7, -- AI will spend a maximum of this fraction of monthly income on army maintenance (based off wartime costs)
 NDefines.NAI.NAVY_BUDGET_FRACTION = 0.65 -- AI will spend a maximum of this fraction of monthly income on navy maintenance (based off wartime costs)
 	-- NAVY_BUDGET_FRACTION = 0.5, -- AI will spend a maximum of this fraction of monthly income on navy maintenance (based off wartime costs)
-NDefines.NAI.FORT_BUDGET_FRACTION = 0.85 -- AI will spend a maximum of this fraction of monthly income on forts
+NDefines.NAI.FORT_BUDGET_FRACTION = 0.5 -- AI will spend a maximum of this fraction of monthly income on forts
 	-- FORT_BUDGET_FRACTION = 0.4, -- AI will spend a maximum of this fraction of monthly income on forts
 NDefines.NAI.MISSIONARY_MAINTENANCE_SHARE = 0.3	--The most an AI will spend of its income on a missionary
 	--MISSIONARY_MAINTENANCE_SHARE = 0.2
@@ -233,7 +233,6 @@ NDefines.NAI.AGGRESSIVENESS_BONUS_EASY_WAR = 900.0
 
 
 -- Economy
-NDefines.NAI.ACCEPTABLE_BALANCE_FRIEND_IN_COMBAT = 0.85
 
 --Disables debase currency for AI
 NDefines.NAI.DEBASE_THRESHOLD = -5000 -- AI will not debase if it has more gold than this.
@@ -308,10 +307,10 @@ NDefines.NAI.MAX_CAV_PERCENTAGE = 50
 NDefines.NAI.REGIMENTS_PER_GENERAL = 24
 NDefines.NAI.ONLY_INFANTRY_MERCS = 1
 
-NDefines.NAI.ACCEPTABLE_BALANCE_DEFAULT = 0.6
-NDefines.NAI.ACCEPTABLE_BALANCE_MULT_FRIEND_IN_COMBAT = 0.3
-NDefines.NAI.ACCEPTABLE_BALANCE_MULT_OFFENSIVE = 0.5
-NDefines.NAI.ACCEPTABLE_BALANCE_THREAT_WEIGHT = 0.8
+NDefines.NAI.ACCEPTABLE_BALANCE_DEFAULT = 1.1 -- Strength advantage AI wants to enter battles, lower is more reckless. Vanilla 1.2
+NDefines.NAI.ACCEPTABLE_BALANCE_MULT_FRIEND_IN_COMBAT = 0.8 -- Vanilla value
+NDefines.NAI.ACCEPTABLE_BALANCE_MULT_OFFENSIVE = 0.85 -- Vanilla value
+NDefines.NAI.ACCEPTABLE_BALANCE_THREAT_WEIGHT = 1.0 -- Vanilla value
 
 NDefines.NAI.NOMINAL_ARMY_SIZE_MULTIPLIER = 1.25
 NDefines.NAI.FORT_CAPITAL_DESIRE = 100.0
