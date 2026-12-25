@@ -638,6 +638,43 @@ country_event = {
     picture = ARTWORK_eventPicture
     is_triggered_only = yes
 
+    option = { # Developer Preset: only the decisions covered here get hidden
+        name = "gamemaster.4.o7"
+		custom_tooltip = gamemaster.4.o7.tt
+		hidden_effect = {
+			# Subject Colour: all except tributaries (same as dse_meta_events.2.o2)
+			set_global_flag = dse_meta_colour_decision_flag
+			clr_global_flag = dse_colour_all_subjects_flag
+			clr_global_flag = dse_colour_none_subjects_flag
+			set_global_flag = dse_colour_all_except_tributary_subjects_flag
+			every_country = {
+				limit = {
+					OR = {
+						is_subject = yes
+						has_country_flag = has_overriden_color_flag
+					}
+				}
+				clr_country_flag = has_overriden_color_flag
+				restore_country_color = yes
+			}
+			every_country = {
+				limit = {
+					is_subject = yes
+					NOT = { is_subject_of_type = tributary_state }
+				}
+				set_country_flag = has_overriden_color_flag
+				change_country_color = {
+					country = overlord
+				}
+			}
+
+			# Special Settings: African tech, no professionalism cost
+			set_global_flag = pressed_specialsettings_decision_flag
+			set_global_flag = dse_meta_specialsettings_africantech_flag
+			set_global_flag = dse_meta_specialsettings_noprofcost_flag
+			specialsettings_onetime_effects = yes
+		}
+    }
     option = {
         name = "gamemaster.4.o1"
 		country_event = { id = dse_meta_natives_event.1 }
