@@ -8,6 +8,7 @@
 
 - Tweaks to AI war logic and its calculations on when to join a fight.
 - Idea-picking logic for AI now has more factors added to make it more varied.
+- Further AI policies choice tweaks to not pick situational policies that are likely to hinder them.
 
  <!-- Todo -->
 <br/>

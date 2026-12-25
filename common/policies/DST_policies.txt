@@ -28,6 +28,11 @@
 # power_projection_from_insults
 # mercantilism_cost
 # blockade_efficiency + siege_blockade_progress
+# global_spy_defence + spy_offence
+# garrison_growth + garrison_damage
+# force_march_free
+# expel_minorities_cost
+# regiment_disembark_speed + landing_penalty
 
 # The logic for disabling is not completely meta-focused (this prooved to be a lie) but just so that you don't see AI go full global_unrest reduction or num_of_cultures. It's also a case of policies that are not really suited for AI behaviour. For example, stability_cost_modifier policies will be taken by a player and in the same month (if no other modifiers can be stacked) stabbed up. Afterwhich they will remove it as soon as possible. AI on the other hand, might stab up and THEN take the policies. Or worse take them but not stab up at all, resulting in waste. While it is somewhat possible to manufacture player logic into AI with ai_will_do I'd rather save my brain cells for EU5.
 
@@ -197,7 +202,23 @@ dst_policy_7 = {
 	prestige_decay = -0.005
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.6
+		modifier = {
+			factor = 0.25
+			prestige = 75
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 25
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 0
+			}
+		}
 	}
 }
 
@@ -218,7 +239,21 @@ dst_policy_8 = {
 	liberty_desire_from_subject_development = -0.2
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -260,7 +295,11 @@ dst_policy_10 = {
 	reform_progress_growth = 0.15
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = lawgiver_personality
+		}
 	}
 }
 
@@ -304,29 +343,16 @@ dst_policy_12 = {
 	own_coast_naval_combat_bonus = 1
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 50 }
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = own_coast_naval_combat_bonus
-				value = 1
+			NOT = {
+				navy_size = 50
 			}
 		}
 		modifier = {
 			factor = 1.5
 			navy_size = 100
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 150
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 200
 		}
 	}
 }
@@ -393,12 +419,12 @@ dst_policy_14 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -421,7 +447,7 @@ dst_policy_15 = {
 	reinforce_cost_modifier = -0.15
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -442,7 +468,11 @@ dst_policy_16 = {
 	siege_ability = 0.15
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -463,7 +493,15 @@ dst_policy_17 = {
 	siege_ability = 0.075
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -572,25 +610,17 @@ dst_policy_21 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -612,7 +642,7 @@ dst_policy_22 = {
 	max_hostile_attrition = 5
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -654,7 +684,7 @@ dst_policy_24 = {
 	movement_speed = 0.25
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -708,25 +738,16 @@ dst_policy_26 = {
 	fire_damage_received = -0.05
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -749,26 +770,24 @@ dst_policy_27 = {
 	inflation_reduction = 0.1
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { num_of_loans = 1 }
+			NOT = {
+				inflation = 2
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 2
+			inflation = 5
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 4
+			inflation = 10
 		}
 		modifier = {
-			factor = 2.5
-			num_of_loans = 8
-		}
-		modifier = {
-			factor = 4.5
-			num_of_loans = 16
+			factor = 1.5
+			num_of_loans = 5
 		}
 	}
 }
@@ -791,7 +810,15 @@ dst_policy_28 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = well_connected_personality
+		}
 	}
 }
 
@@ -812,18 +839,18 @@ dst_policy_29 = {
 	development_cost = -0.1
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -845,23 +872,31 @@ dst_policy_30 = {
 	trade_range_modifier = 0.25
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -882,7 +917,13 @@ dst_policy_31 = {
 	global_sailors_modifier = 0.15
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
+		modifier = {
+			factor = 0
+			NOT = {
+				navy_size = 20
+			}
+		}
 	}
 }
 
@@ -902,10 +943,12 @@ dst_policy_32 = {
 	production_efficiency = 0.15
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -916,12 +959,12 @@ dst_policy_32 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -942,10 +985,12 @@ dst_policy_33 = {
 	production_efficiency = 0.15
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -956,12 +1001,12 @@ dst_policy_33 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -984,26 +1029,24 @@ dst_policy_34 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { num_of_loans = 1 }
+			NOT = {
+				inflation = 2
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 2
+			inflation = 5
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 4
+			inflation = 10
 		}
 		modifier = {
-			factor = 2.5
-			num_of_loans = 8
-		}
-		modifier = {
-			factor = 4.5
-			num_of_loans = 16
+			factor = 1.5
+			num_of_loans = 5
 		}
 	}
 }
@@ -1026,7 +1069,11 @@ dst_policy_35 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = architectural_visionary_personality
+		}
 	}
 }
 
@@ -1047,10 +1094,12 @@ dst_policy_36 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -1061,12 +1110,8 @@ dst_policy_36 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -1128,7 +1173,7 @@ dst_policy_38 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 	}
 }
 
@@ -1150,18 +1195,18 @@ dst_policy_39 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -1184,25 +1229,17 @@ dst_policy_40 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -1225,7 +1262,19 @@ dst_policy_41 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -1246,12 +1295,18 @@ dst_policy_42 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -1296,26 +1351,24 @@ dst_policy_44 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { num_of_loans = 1 }
+			NOT = {
+				inflation = 2
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 2
+			inflation = 5
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 4
+			inflation = 10
 		}
 		modifier = {
-			factor = 2.5
-			num_of_loans = 8
-		}
-		modifier = {
-			factor = 4.5
-			num_of_loans = 16
+			factor = 1.5
+			num_of_loans = 5
 		}
 	}
 }
@@ -1381,7 +1434,23 @@ dst_policy_47 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.6
+		modifier = {
+			factor = 0.25
+			prestige = 75
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 25
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 0
+			}
+		}
 	}
 }
 
@@ -1403,11 +1472,11 @@ dst_policy_48 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -1419,17 +1488,11 @@ dst_policy_48 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -1452,7 +1515,7 @@ dst_policy_49 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 	}
 }
 
@@ -1474,11 +1537,11 @@ dst_policy_50 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -1512,26 +1575,22 @@ dst_policy_51 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0.25
 			legitimacy_equivalent = 80
 		}
 		modifier = {
-			factor = 0.25
-			legitimacy_equivalent = 90
-		}
-		modifier = {
-			factor = 1.25
-			NOT = { legitimacy_equivalent = 80 }
+			factor = 1.5
+			NOT = {
+				legitimacy_equivalent = 60
+			}
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { legitimacy_equivalent = 60 }
-		}
-		modifier = {
-			factor = 1.5
-			NOT = { legitimacy_equivalent = 40 }
+			NOT = {
+				legitimacy_equivalent = 40
+			}
 		}
 	}
 }
@@ -1554,25 +1613,23 @@ dst_policy_52 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -1595,12 +1652,14 @@ dst_policy_53 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			OR = {
-				NOT = { colony = 1 }
-				NOT = { vassal = 1 }
+			NOT = {
+				colony = 1
+			}
+			NOT = {
+				vassal = 1
 			}
 		}
 		modifier = {
@@ -1613,22 +1672,8 @@ dst_policy_53 = {
 		modifier = {
 			factor = 1.5
 			OR = {
-				colony = 3
-				vassal = 3
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
 				colony = 4
 				vassal = 4
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
-				colony = 5
-				vassal = 5
 			}
 		}
 	}
@@ -1652,7 +1697,21 @@ dst_policy_54 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -1674,14 +1733,12 @@ dst_policy_55 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -1689,11 +1746,15 @@ dst_policy_55 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -1715,7 +1776,25 @@ dst_policy_56 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.6
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.2
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
 	}
 }
 
@@ -1737,23 +1816,31 @@ dst_policy_57 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -1775,7 +1862,29 @@ dst_policy_58 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
+		}
 	}
 }
 
@@ -1797,23 +1906,31 @@ dst_policy_59 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -1836,7 +1953,21 @@ dst_policy_60 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -1900,23 +2031,31 @@ dst_policy_63 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -1939,7 +2078,11 @@ dst_policy_64 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = lawgiver_personality
+		}
 	}
 }
 
@@ -2006,12 +2149,18 @@ dst_policy_66 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -2035,25 +2184,20 @@ dst_policy_67 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
 			is_subject = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = vassal_forcelimit_bonus
-				value = 1
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
 			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_subjects = 2
-		}
-		modifier = {
-			factor = 1.5
-			num_of_subjects = 4
+			num_of_subjects = 3
 		}
 		modifier = {
 			factor = 1.5
@@ -2080,7 +2224,7 @@ dst_policy_68 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -2102,7 +2246,15 @@ dst_policy_69 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -2145,7 +2297,7 @@ dst_policy_71 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -2187,10 +2339,12 @@ dst_policy_73 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -2201,12 +2355,12 @@ dst_policy_73 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -2229,11 +2383,11 @@ dst_policy_74 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -2245,17 +2399,11 @@ dst_policy_74 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -2300,7 +2448,7 @@ dst_policy_76 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -2343,25 +2491,23 @@ dst_policy_78 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -2384,7 +2530,15 @@ dst_policy_79 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.8
+		modifier = {
+			factor = 1.75
+			corruption = 1
+		}
+		modifier = {
+			factor = 1.5
+			corruption = 4
+		}
 	}
 }
 
@@ -2406,25 +2560,20 @@ dst_policy_80 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
 			is_subject = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = vassal_forcelimit_bonus
-				value = 1
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
 			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_subjects = 2
-		}
-		modifier = {
-			factor = 1.5
-			num_of_subjects = 4
+			num_of_subjects = 3
 		}
 		modifier = {
 			factor = 1.5
@@ -2451,26 +2600,24 @@ dst_policy_81 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.4 }
+			NOT = {
+				trade_income_percentage = 0.2
+			}
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.5
+			trade_income_percentage = 0.3
 		}
 		modifier = {
 			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
 			trade_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.7
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.8
 		}
 	}
 }
@@ -2514,10 +2661,20 @@ dst_policy_83 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -2540,11 +2697,18 @@ dst_policy_84 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { galley_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				galley_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -2571,11 +2735,18 @@ dst_policy_85 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -2602,12 +2773,14 @@ dst_policy_86 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			OR = {
-				NOT = { colony = 1 }
-				NOT = { vassal = 1 }
+			NOT = {
+				colony = 1
+			}
+			NOT = {
+				vassal = 1
 			}
 		}
 		modifier = {
@@ -2620,22 +2793,8 @@ dst_policy_86 = {
 		modifier = {
 			factor = 1.5
 			OR = {
-				colony = 3
-				vassal = 3
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
 				colony = 4
 				vassal = 4
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
-				colony = 5
-				vassal = 5
 			}
 		}
 	}
@@ -2701,7 +2860,23 @@ dst_policy_89 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.6
+		modifier = {
+			factor = 0.25
+			prestige = 75
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 25
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 0
+			}
+		}
 	}
 }
 
@@ -2768,7 +2943,7 @@ dst_policy_92 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 	}
 }
 
@@ -2789,10 +2964,12 @@ dst_policy_93 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -2803,12 +2980,8 @@ dst_policy_93 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -2853,7 +3026,7 @@ dst_policy_95 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 	}
 }
 
@@ -2875,7 +3048,7 @@ dst_policy_96 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -2898,7 +3071,19 @@ dst_policy_97 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -2942,7 +3127,7 @@ dst_policy_99 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -2964,11 +3149,11 @@ dst_policy_100 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -2980,17 +3165,11 @@ dst_policy_100 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -3012,10 +3191,12 @@ dst_policy_101 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -3026,12 +3207,12 @@ dst_policy_101 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -3054,7 +3235,7 @@ dst_policy_102 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -3097,25 +3278,16 @@ dst_policy_104 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -3223,7 +3395,13 @@ dst_policy_109 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
+		modifier = {
+			factor = 0
+			NOT = {
+				navy_size = 20
+			}
+		}
 	}
 }
 
@@ -3244,7 +3422,13 @@ dst_policy_110 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
+		modifier = {
+			factor = 0
+			NOT = {
+				navy_size = 20
+			}
+		}
 	}
 }
 
@@ -3266,10 +3450,20 @@ dst_policy_111 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -3292,7 +3486,14 @@ dst_policy_112 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.25
+			OR = {
+				ruler_has_personality = silver_tongue_personality
+				ruler_has_personality = charismatic_negotiator_personality
+			}
+		}
 	}
 }
 
@@ -3335,7 +3536,7 @@ dst_policy_114 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 	}
 }
 
@@ -3356,10 +3557,12 @@ dst_policy_115 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -3370,12 +3573,8 @@ dst_policy_115 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -3419,7 +3618,23 @@ dst_policy_117 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.6
+		modifier = {
+			factor = 0.25
+			prestige = 75
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 25
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 0
+			}
+		}
 	}
 }
 
@@ -3440,13 +3655,17 @@ dst_policy_118 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -3468,7 +3687,19 @@ dst_policy_119 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -3490,25 +3721,20 @@ dst_policy_120 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
 			is_subject = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = vassal_forcelimit_bonus
-				value = 1
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
 			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_subjects = 2
-		}
-		modifier = {
-			factor = 1.5
-			num_of_subjects = 4
+			num_of_subjects = 3
 		}
 		modifier = {
 			factor = 1.5
@@ -3535,7 +3761,7 @@ dst_policy_121 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 	}
 }
 
@@ -3620,7 +3846,11 @@ dst_policy_125 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -3642,7 +3872,15 @@ dst_policy_126 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -3664,25 +3902,16 @@ dst_policy_127 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -3726,7 +3955,7 @@ dst_policy_129 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -3770,7 +3999,21 @@ dst_policy_131 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -3835,7 +4078,11 @@ dst_policy_134 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = lawgiver_personality
+		}
 	}
 }
 
@@ -3857,10 +4104,20 @@ dst_policy_135 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -3883,7 +4140,15 @@ dst_policy_136 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.8
+		modifier = {
+			factor = 1.75
+			corruption = 1
+		}
+		modifier = {
+			factor = 1.5
+			corruption = 4
+		}
 	}
 }
 
@@ -3905,10 +4170,20 @@ dst_policy_137 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -3974,7 +4249,15 @@ dst_policy_140 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.8
+		modifier = {
+			factor = 1.75
+			corruption = 1
+		}
+		modifier = {
+			factor = 1.5
+			corruption = 4
+		}
 	}
 }
 
@@ -4017,7 +4300,11 @@ dst_policy_142 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = architectural_visionary_personality
+		}
 	}
 }
 
@@ -4038,7 +4325,7 @@ dst_policy_143 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -4059,7 +4346,7 @@ dst_policy_144 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.5
 	}
 }
 
@@ -4103,7 +4390,7 @@ dst_policy_146 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 	}
 }
 
@@ -4125,7 +4412,15 @@ dst_policy_147 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.8
+		modifier = {
+			factor = 1.75
+			corruption = 1
+		}
+		modifier = {
+			factor = 1.5
+			corruption = 4
+		}
 	}
 }
 
@@ -4146,12 +4441,12 @@ dst_policy_148 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -4175,25 +4470,17 @@ dst_policy_149 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -4236,13 +4523,17 @@ dst_policy_151 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -4264,7 +4555,20 @@ dst_policy_152 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
+		modifier = {
+			factor = 0
+			NOT = {
+				any_owned_province = {
+					OR = {
+						has_building = fort_15th
+						has_building = fort_16th
+						has_building = fort_17th
+						has_building = fort_18th
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -4286,25 +4590,23 @@ dst_policy_153 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -4393,18 +4695,18 @@ dst_policy_157 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -4427,10 +4729,12 @@ dst_policy_158 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { vassal = 1 }
+			NOT = {
+				vassal = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -4438,15 +4742,7 @@ dst_policy_158 = {
 		}
 		modifier = {
 			factor = 1.5
-			vassal = 3
-		}
-		modifier = {
-			factor = 1.5
 			vassal = 4
-		}
-		modifier = {
-			factor = 1.5
-			vassal = 5
 		}
 	}
 }
@@ -4469,14 +4765,12 @@ dst_policy_159 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -4484,11 +4778,15 @@ dst_policy_159 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -4511,23 +4809,31 @@ dst_policy_160 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -4550,10 +4856,20 @@ dst_policy_161 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -4576,18 +4892,18 @@ dst_policy_162 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -4610,18 +4926,18 @@ dst_policy_163 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -4644,22 +4960,26 @@ dst_policy_164 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.5
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
 		}
 	}
@@ -4751,7 +5071,11 @@ dst_policy_167 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = architectural_visionary_personality
+		}
 	}
 }
 
@@ -4793,10 +5117,12 @@ dst_policy_169 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -4807,12 +5133,8 @@ dst_policy_169 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -4835,7 +5157,11 @@ dst_policy_170 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = architectural_visionary_personality
+		}
 	}
 }
 
@@ -4857,18 +5183,18 @@ dst_policy_171 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -4891,7 +5217,11 @@ dst_policy_172 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -4913,11 +5243,11 @@ dst_policy_173 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -4929,17 +5259,11 @@ dst_policy_173 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -4962,25 +5286,17 @@ dst_policy_174 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -5002,7 +5318,19 @@ dst_policy_175 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -5024,25 +5352,20 @@ dst_policy_176 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
 			is_subject = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = vassal_forcelimit_bonus
-				value = 1
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
 			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_subjects = 2
-		}
-		modifier = {
-			factor = 1.5
-			num_of_subjects = 4
+			num_of_subjects = 3
 		}
 		modifier = {
 			factor = 1.5
@@ -5068,10 +5391,12 @@ dst_policy_177 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -5082,12 +5407,12 @@ dst_policy_177 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -5110,25 +5435,23 @@ dst_policy_178 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -5173,7 +5496,7 @@ dst_policy_180 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -5216,25 +5539,23 @@ dst_policy_182 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -5303,12 +5624,14 @@ dst_policy_184 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			OR = {
-				NOT = { colony = 1 }
-				NOT = { vassal = 1 }
+			NOT = {
+				colony = 1
+			}
+			NOT = {
+				vassal = 1
 			}
 		}
 		modifier = {
@@ -5321,22 +5644,8 @@ dst_policy_184 = {
 		modifier = {
 			factor = 1.5
 			OR = {
-				colony = 3
-				vassal = 3
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
 				colony = 4
 				vassal = 4
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
-				colony = 5
-				vassal = 5
 			}
 		}
 	}
@@ -5360,18 +5669,18 @@ dst_policy_185 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -5394,7 +5703,21 @@ dst_policy_186 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -5415,7 +5738,13 @@ dst_policy_187 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
+		modifier = {
+			factor = 0
+			NOT = {
+				navy_size = 20
+			}
+		}
 	}
 }
 
@@ -5436,7 +5765,13 @@ dst_policy_188 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
+		modifier = {
+			factor = 0
+			NOT = {
+				navy_size = 20
+			}
+		}
 	}
 }
 
@@ -5458,7 +5793,7 @@ dst_policy_189 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -5480,23 +5815,31 @@ dst_policy_190 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -5518,10 +5861,12 @@ dst_policy_191 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -5532,12 +5877,12 @@ dst_policy_191 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -5560,22 +5905,26 @@ dst_policy_192 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.5
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
 		}
 	}
@@ -5622,11 +5971,11 @@ dst_policy_194 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -5638,17 +5987,11 @@ dst_policy_194 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -5670,10 +6013,12 @@ dst_policy_195 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -5684,12 +6029,8 @@ dst_policy_195 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -5732,7 +6073,19 @@ dst_policy_197 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -5754,7 +6107,7 @@ dst_policy_198 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -5776,11 +6129,11 @@ dst_policy_199 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -5792,17 +6145,11 @@ dst_policy_199 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -5825,36 +6172,17 @@ dst_policy_200 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 		modifier = {
-			factor = 1.25
-			ADM = 5
+			factor = 0
+			government = republic
 		}
 		modifier = {
-			factor = 1.25
-			DIP = 5
-		}
-		modifier = {
-			factor = 1.25
-			MIL = 5
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.75
 			ruler_age = 40
-			OR = {
-				AND = {
-					ADM = 4
-					MIL = 4
-				}
-			}
-		}
-		modifier = {
-			factor = 1.5
-			AND = {
-				ADM = 4
-				DIP = 4
-				MIL = 4
-			}
+			ADM = 4
+			DIP = 4
+			MIL = 4
 		}
 	}
 }
@@ -5876,12 +6204,12 @@ dst_policy_201 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -5925,10 +6253,12 @@ dst_policy_203 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -5939,12 +6269,12 @@ dst_policy_203 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -5990,25 +6320,17 @@ dst_policy_205 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -6031,7 +6353,11 @@ dst_policy_206 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.75
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -6074,12 +6400,18 @@ dst_policy_208 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -6125,7 +6457,15 @@ dst_policy_210 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = well_connected_personality
+		}
 	}
 }
 
@@ -6211,10 +6551,12 @@ dst_policy_214 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -6225,12 +6567,8 @@ dst_policy_214 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -6273,10 +6611,12 @@ dst_policy_216 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -6287,12 +6627,8 @@ dst_policy_216 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -6336,36 +6672,17 @@ dst_policy_218 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 		modifier = {
-			factor = 1.25
-			ADM = 5
+			factor = 0
+			government = republic
 		}
 		modifier = {
-			factor = 1.25
-			DIP = 5
-		}
-		modifier = {
-			factor = 1.25
-			MIL = 5
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.75
 			ruler_age = 40
-			OR = {
-				AND = {
-					ADM = 4
-					MIL = 4
-				}
-			}
-		}
-		modifier = {
-			factor = 1.5
-			AND = {
-				ADM = 4
-				DIP = 4
-				MIL = 4
-			}
+			ADM = 4
+			DIP = 4
+			MIL = 4
 		}
 	}
 }
@@ -6388,7 +6705,14 @@ dst_policy_219 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.25
+			OR = {
+				ruler_has_personality = silver_tongue_personality
+				ruler_has_personality = charismatic_negotiator_personality
+			}
+		}
 	}
 }
 
@@ -6453,25 +6777,16 @@ dst_policy_222 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -6497,26 +6812,22 @@ dst_policy_223 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0.25
 			legitimacy_equivalent = 80
 		}
 		modifier = {
-			factor = 0.25
-			legitimacy_equivalent = 90
-		}
-		modifier = {
-			factor = 1.25
-			NOT = { legitimacy_equivalent = 80 }
+			factor = 1.5
+			NOT = {
+				legitimacy_equivalent = 60
+			}
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { legitimacy_equivalent = 60 }
-		}
-		modifier = {
-			factor = 1.5
-			NOT = { legitimacy_equivalent = 40 }
+			NOT = {
+				legitimacy_equivalent = 40
+			}
 		}
 	}
 }
@@ -6560,25 +6871,17 @@ dst_policy_225 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -6601,25 +6904,17 @@ dst_policy_226 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -6686,25 +6981,17 @@ dst_policy_229 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -6748,7 +7035,7 @@ dst_policy_231 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -6770,7 +7057,7 @@ dst_policy_232 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 3.0
 	}
 }
 
@@ -6846,10 +7133,12 @@ dst_policy_235 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -6860,12 +7149,8 @@ dst_policy_235 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -6888,7 +7173,25 @@ dst_policy_236 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.75
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
 	}
 }
 
@@ -6910,10 +7213,12 @@ dst_policy_237 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -6924,12 +7229,12 @@ dst_policy_237 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -6952,14 +7257,12 @@ dst_policy_238 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -6967,11 +7270,15 @@ dst_policy_238 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -6994,23 +7301,31 @@ dst_policy_239 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -7033,11 +7348,18 @@ dst_policy_240 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { light_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				light_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7064,11 +7386,18 @@ dst_policy_241 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { light_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				light_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7094,10 +7423,12 @@ dst_policy_242 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7108,12 +7439,12 @@ dst_policy_242 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -7178,26 +7509,24 @@ dst_policy_245 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.4 }
+			NOT = {
+				trade_income_percentage = 0.2
+			}
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.5
+			trade_income_percentage = 0.3
 		}
 		modifier = {
 			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
 			trade_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.7
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.8
 		}
 	}
 }
@@ -7219,10 +7548,12 @@ dst_policy_246 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7233,12 +7564,12 @@ dst_policy_246 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -7261,7 +7592,23 @@ dst_policy_247 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.6
+		modifier = {
+			factor = 0.25
+			prestige = 75
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 25
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				prestige = 0
+			}
+		}
 	}
 }
 
@@ -7282,10 +7629,12 @@ dst_policy_248 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7296,12 +7645,8 @@ dst_policy_248 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -7323,10 +7668,12 @@ dst_policy_249 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7337,12 +7684,12 @@ dst_policy_249 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -7364,12 +7711,12 @@ dst_policy_250 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -7393,7 +7740,15 @@ dst_policy_251 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -7415,18 +7770,18 @@ dst_policy_252 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -7449,7 +7804,25 @@ dst_policy_253 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.2
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
 	}
 }
 
@@ -7492,12 +7865,18 @@ dst_policy_255 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -7521,7 +7900,7 @@ dst_policy_256 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -7543,7 +7922,7 @@ dst_policy_257 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -7565,22 +7944,26 @@ dst_policy_258 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.5
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
 		}
 	}
@@ -7604,25 +7987,17 @@ dst_policy_259 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -7645,7 +8020,25 @@ dst_policy_260 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.2
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
 	}
 }
 
@@ -7667,7 +8060,7 @@ dst_policy_261 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -7710,14 +8103,12 @@ dst_policy_263 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7725,11 +8116,15 @@ dst_policy_263 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -7752,7 +8147,7 @@ dst_policy_264 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 	}
 }
 
@@ -7773,10 +8168,12 @@ dst_policy_265 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -7787,12 +8184,8 @@ dst_policy_265 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -7858,23 +8251,31 @@ dst_policy_268 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -7919,7 +8320,11 @@ dst_policy_270 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = lawgiver_personality
+		}
 	}
 }
 
@@ -7963,18 +8368,18 @@ dst_policy_272 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -8019,25 +8424,23 @@ dst_policy_274 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -8082,7 +8485,11 @@ dst_policy_276 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = architectural_visionary_personality
+		}
 	}
 }
 
@@ -8104,25 +8511,17 @@ dst_policy_277 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -8144,13 +8543,17 @@ dst_policy_278 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -8216,25 +8619,23 @@ dst_policy_281 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -8256,12 +8657,18 @@ dst_policy_282 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -8285,7 +8692,11 @@ dst_policy_283 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = architectural_visionary_personality
+		}
 	}
 }
 
@@ -8328,7 +8739,11 @@ dst_policy_285 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -8372,7 +8787,7 @@ dst_policy_287 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -8436,7 +8851,7 @@ dst_policy_290 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -8457,10 +8872,12 @@ dst_policy_291 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -8471,12 +8888,12 @@ dst_policy_291 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -8499,23 +8916,31 @@ dst_policy_292 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -8580,10 +9005,12 @@ dst_policy_295 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -8594,12 +9021,8 @@ dst_policy_295 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -8643,7 +9066,7 @@ dst_policy_297 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.5
 	}
 }
 
@@ -8665,7 +9088,25 @@ dst_policy_298 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.75
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
 	}
 }
 
@@ -8687,7 +9128,14 @@ dst_policy_299 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.25
+			OR = {
+				ruler_has_personality = silver_tongue_personality
+				ruler_has_personality = charismatic_negotiator_personality
+			}
+		}
 	}
 }
 
@@ -8709,7 +9157,7 @@ dst_policy_300 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 	}
 }
 
@@ -8730,7 +9178,19 @@ dst_policy_301 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -8752,25 +9212,17 @@ dst_policy_302 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -8793,11 +9245,11 @@ dst_policy_303 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			any_owned_province = {
-				NOT = {
+			NOT = {
+				any_owned_province = {
 					OR = {
 						has_building = fort_15th
 						has_building = fort_16th
@@ -8809,17 +9261,11 @@ dst_policy_303 = {
 		}
 		modifier = {
 			factor = 1.5
-			has_global_modifier_value = {
-				which = garrison_size
-				value = 0.3
-			}
+			is_march = yes
 		}
 		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = hostile_attrition
-				value = 3
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -8842,25 +9288,16 @@ dst_policy_304 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -8883,25 +9320,17 @@ dst_policy_305 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -8945,18 +9374,18 @@ dst_policy_307 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -8979,7 +9408,11 @@ dst_policy_308 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = lawgiver_personality
+		}
 	}
 }
 
@@ -9000,13 +9433,17 @@ dst_policy_309 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -9028,10 +9465,12 @@ dst_policy_310 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { production_income_percentage = 0.15 }
+			NOT = {
+				production_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -9042,12 +9481,12 @@ dst_policy_310 = {
 			production_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			production_income_percentage = 0.6
 		}
 		modifier = {
-			factor = 1.5
-			production_income_percentage = 0.75
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -9069,12 +9508,12 @@ dst_policy_311 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -9121,7 +9560,11 @@ dst_policy_313 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = lawgiver_personality
+		}
 	}
 }
 
@@ -9176,10 +9619,12 @@ dst_policy_315 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -9190,12 +9635,8 @@ dst_policy_315 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -9218,23 +9659,31 @@ dst_policy_316 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -9257,14 +9706,12 @@ dst_policy_317 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -9272,11 +9719,15 @@ dst_policy_317 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -9299,10 +9750,20 @@ dst_policy_318 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -9347,23 +9808,31 @@ dst_policy_320 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -9418,26 +9887,29 @@ dst_policy_322 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			religious_unity = 1
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { religious_unity = 0.8 }
+			NOT = {
+				religious_unity = 0.8
+			}
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { religious_unity = 0.6 }
+			NOT = {
+				religious_unity = 0.6
+			}
 		}
 		modifier = {
-			factor = 1.5
-			NOT = { religious_unity = 0.4 }
-		}
-		modifier = {
-			factor = 1.5
-			NOT = { religious_unity = 0.2 }
+			factor = 1.25
+			OR = {
+				ruler_has_personality = zealot_personality
+				ruler_has_personality = pious_personality
+			}
 		}
 	}
 }
@@ -9459,26 +9931,29 @@ dst_policy_323 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			religious_unity = 1
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { religious_unity = 0.8 }
+			NOT = {
+				religious_unity = 0.8
+			}
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { religious_unity = 0.6 }
+			NOT = {
+				religious_unity = 0.6
+			}
 		}
 		modifier = {
-			factor = 1.5
-			NOT = { religious_unity = 0.4 }
-		}
-		modifier = {
-			factor = 1.5
-			NOT = { religious_unity = 0.2 }
+			factor = 1.25
+			OR = {
+				ruler_has_personality = zealot_personality
+				ruler_has_personality = pious_personality
+			}
 		}
 	}
 }
@@ -9500,10 +9975,12 @@ dst_policy_324 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -9514,12 +9991,8 @@ dst_policy_324 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -9563,26 +10036,29 @@ dst_policy_326 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			religious_unity = 1
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { religious_unity = 0.8 }
+			NOT = {
+				religious_unity = 0.8
+			}
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { religious_unity = 0.6 }
+			NOT = {
+				religious_unity = 0.6
+			}
 		}
 		modifier = {
-			factor = 1.5
-			NOT = { religious_unity = 0.4 }
-		}
-		modifier = {
-			factor = 1.5
-			NOT = { religious_unity = 0.2 }
+			factor = 1.25
+			OR = {
+				ruler_has_personality = zealot_personality
+				ruler_has_personality = pious_personality
+			}
 		}
 	}
 }
@@ -9606,7 +10082,7 @@ dst_policy_327 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 	}
 }
 
@@ -9747,12 +10223,12 @@ dst_policy_333 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -9796,10 +10272,12 @@ dst_policy_335 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { tax_income_percentage = 0.15 }
+			NOT = {
+				tax_income_percentage = 0.15
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -9810,12 +10288,8 @@ dst_policy_335 = {
 			tax_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			tax_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			tax_income_percentage = 0.75
 		}
 	}
 }
@@ -9837,7 +10311,19 @@ dst_policy_336 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -9859,25 +10345,17 @@ dst_policy_337 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -9943,25 +10421,17 @@ dst_policy_340 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -9983,13 +10453,17 @@ dst_policy_341 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -10012,11 +10486,18 @@ dst_policy_342 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { light_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				light_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10043,10 +10524,20 @@ dst_policy_343 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -10069,11 +10560,18 @@ dst_policy_344 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10100,11 +10598,18 @@ dst_policy_345 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { galley_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				galley_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10131,12 +10636,14 @@ dst_policy_346 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
 			factor = 0
-			OR = {
-				NOT = { colony = 1 }
-				NOT = { vassal = 1 }
+			NOT = {
+				colony = 1
+			}
+			NOT = {
+				vassal = 1
 			}
 		}
 		modifier = {
@@ -10149,22 +10656,8 @@ dst_policy_346 = {
 		modifier = {
 			factor = 1.5
 			OR = {
-				colony = 3
-				vassal = 3
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
 				colony = 4
 				vassal = 4
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
-				colony = 5
-				vassal = 5
 			}
 		}
 	}
@@ -10187,12 +10680,18 @@ dst_policy_347 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -10216,25 +10715,17 @@ dst_policy_348 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -10256,12 +10747,12 @@ dst_policy_349 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -10289,10 +10780,16 @@ dst_policy_350 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 40 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
 		}
 	}
 }
@@ -10315,25 +10812,16 @@ dst_policy_351 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -10356,7 +10844,11 @@ dst_policy_352 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -10377,7 +10869,19 @@ dst_policy_353 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -10399,26 +10903,24 @@ dst_policy_354 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.4 }
+			NOT = {
+				trade_income_percentage = 0.2
+			}
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.5
+			trade_income_percentage = 0.3
 		}
 		modifier = {
 			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
 			trade_income_percentage = 0.6
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.7
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.8
 		}
 	}
 }
@@ -10440,7 +10942,19 @@ dst_policy_355 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -10462,7 +10976,7 @@ dst_policy_356 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -10484,11 +10998,18 @@ dst_policy_357 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { light_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				light_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10516,22 +11037,12 @@ dst_policy_358 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.25
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 100
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 150
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 200
+			NOT = {
+				navy_size = 20
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10558,25 +11069,17 @@ dst_policy_359 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -10619,7 +11122,19 @@ dst_policy_361 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -10641,7 +11156,7 @@ dst_policy_362 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -10663,7 +11178,7 @@ dst_policy_363 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -10684,7 +11199,19 @@ dst_policy_364 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -10706,7 +11233,7 @@ dst_policy_365 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -10728,7 +11255,7 @@ dst_policy_366 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -10772,22 +11299,26 @@ dst_policy_368 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.25
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
 		}
 	}
@@ -10811,7 +11342,7 @@ dst_policy_369 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -10832,11 +11363,18 @@ dst_policy_370 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { galley_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				galley_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10862,11 +11400,18 @@ dst_policy_371 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -10915,25 +11460,17 @@ dst_policy_373 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -11016,12 +11553,18 @@ dst_policy_376 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -11045,25 +11588,23 @@ dst_policy_377 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -11086,7 +11627,7 @@ dst_policy_378 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -11108,7 +11649,7 @@ dst_policy_379 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -11130,14 +11671,12 @@ dst_policy_380 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -11145,11 +11684,15 @@ dst_policy_380 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -11173,7 +11716,7 @@ dst_policy_381 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 	}
 }
 
@@ -11195,25 +11738,16 @@ dst_policy_382 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -11236,10 +11770,20 @@ dst_policy_383 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -11262,29 +11806,16 @@ dst_policy_384 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 50 }
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = own_coast_naval_combat_bonus
-				value = 1
+			NOT = {
+				navy_size = 50
 			}
 		}
 		modifier = {
 			factor = 1.5
 			navy_size = 100
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 150
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 200
 		}
 	}
 }
@@ -11307,7 +11838,15 @@ dst_policy_385 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -11350,25 +11889,17 @@ dst_policy_387 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -11391,25 +11922,16 @@ dst_policy_388 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -11433,7 +11955,7 @@ dst_policy_389 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -11455,7 +11977,7 @@ dst_policy_390 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -11476,13 +11998,17 @@ dst_policy_391 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -11505,25 +12031,23 @@ dst_policy_392 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -11545,7 +12069,29 @@ dst_policy_393 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
+		}
 	}
 }
 
@@ -11566,7 +12112,29 @@ dst_policy_394 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				trade_income_percentage = 0.1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.3
+		}
+		modifier = {
+			factor = 1.5
+			trade_income_percentage = 0.45
+		}
+		modifier = {
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
+		}
 	}
 }
 
@@ -11630,10 +12198,20 @@ dst_policy_397 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -11656,18 +12234,18 @@ dst_policy_398 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -11689,12 +12267,12 @@ dst_policy_399 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -11717,7 +12295,19 @@ dst_policy_400 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -11738,13 +12328,17 @@ dst_policy_401 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -11767,25 +12361,17 @@ dst_policy_402 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -11808,25 +12394,17 @@ dst_policy_403 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -11849,25 +12427,23 @@ dst_policy_404 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -11912,14 +12488,12 @@ dst_policy_406 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -11927,11 +12501,15 @@ dst_policy_406 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -11954,18 +12532,18 @@ dst_policy_407 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -11988,11 +12566,18 @@ dst_policy_408 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -12019,10 +12604,20 @@ dst_policy_409 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -12067,23 +12662,31 @@ dst_policy_411 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -12127,25 +12730,16 @@ dst_policy_413 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -12168,25 +12762,17 @@ dst_policy_414 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -12208,12 +12794,12 @@ dst_policy_415 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -12259,7 +12845,7 @@ dst_policy_417 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -12281,7 +12867,15 @@ dst_policy_418 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = well_connected_personality
+		}
 	}
 }
 
@@ -12390,12 +12984,18 @@ dst_policy_423 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -12503,7 +13103,11 @@ dst_policy_428 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -12545,12 +13149,12 @@ dst_policy_430 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -12574,7 +13178,14 @@ dst_policy_431 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.25
+			OR = {
+				ruler_has_personality = silver_tongue_personality
+				ruler_has_personality = charismatic_negotiator_personality
+			}
+		}
 	}
 }
 
@@ -12597,7 +13208,7 @@ dst_policy_432 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.6
 	}
 }
 
@@ -12619,23 +13230,31 @@ dst_policy_433 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -12658,10 +13277,20 @@ dst_policy_434 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -12684,11 +13313,18 @@ dst_policy_435 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -12714,11 +13350,18 @@ dst_policy_436 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { galley_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				galley_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -12745,7 +13388,7 @@ dst_policy_437 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -12767,7 +13410,7 @@ dst_policy_438 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 	}
 }
 
@@ -12810,10 +13453,12 @@ dst_policy_440 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { vassal = 1 }
+			NOT = {
+				vassal = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -12821,15 +13466,7 @@ dst_policy_440 = {
 		}
 		modifier = {
 			factor = 1.5
-			vassal = 3
-		}
-		modifier = {
-			factor = 1.5
 			vassal = 4
-		}
-		modifier = {
-			factor = 1.5
-			vassal = 5
 		}
 	}
 }
@@ -12852,25 +13489,17 @@ dst_policy_441 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -12893,7 +13522,7 @@ dst_policy_442 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -12915,25 +13544,16 @@ dst_policy_443 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -12956,7 +13576,21 @@ dst_policy_444 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -12999,7 +13633,21 @@ dst_policy_446 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -13020,12 +13668,18 @@ dst_policy_447 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -13072,7 +13726,15 @@ dst_policy_449 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -13093,7 +13755,19 @@ dst_policy_450 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -13136,25 +13810,23 @@ dst_policy_452 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -13177,7 +13849,7 @@ dst_policy_453 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -13199,7 +13871,15 @@ dst_policy_454 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 1.5
+			is_march = yes
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = careful_personality
+		}
 	}
 }
 
@@ -13221,7 +13901,7 @@ dst_policy_455 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -13242,13 +13922,17 @@ dst_policy_456 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -13271,25 +13955,17 @@ dst_policy_457 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -13333,7 +14009,7 @@ dst_policy_459 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.4
 	}
 }
 
@@ -13356,22 +14032,12 @@ dst_policy_460 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.25
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 100
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 150
-		}
-		modifier = {
-			factor = 1.5
-			navy_size = 200
+			NOT = {
+				navy_size = 20
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -13398,11 +14064,18 @@ dst_policy_461 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { galley_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				galley_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -13429,11 +14102,18 @@ dst_policy_462 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -13460,23 +14140,31 @@ dst_policy_463 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -13498,7 +14186,19 @@ dst_policy_464 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -13520,18 +14220,18 @@ dst_policy_465 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.1
 		modifier = {
-			factor = 1.5
-			always = yes # General Increase
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			OR = {
 				has_idea_group = zentra0
 				has_idea_group = dezentra0
 				has_idea_group = entwicklung0
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = industrious_personality
 		}
 	}
 }
@@ -13574,7 +14274,19 @@ dst_policy_467 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -13618,7 +14330,7 @@ dst_policy_469 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -13661,14 +14373,12 @@ dst_policy_471 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -13676,11 +14386,15 @@ dst_policy_471 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -13703,7 +14417,11 @@ dst_policy_472 = {
 
 
 	ai_will_do = {
-		factor = 0
+		factor = 0.75
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -13790,23 +14508,31 @@ dst_policy_476 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
 			is_year = 1700
 		}
 		modifier = {
 			factor = 0
-			NOT = { num_of_colonists = 2 }
+			NOT = {
+				num_of_colonists = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
-			num_of_colonists = 3
+			num_of_colonists = 2
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { is_year = 1650 }
+			NOT = {
+				is_year = 1650
+			}
 			num_of_colonies = 2
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = expansionist_personality
 		}
 	}
 }
@@ -13850,7 +14576,7 @@ dst_policy_478 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.3
 	}
 }
 
@@ -13871,13 +14597,17 @@ dst_policy_479 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.75
 		modifier = {
-			factor = 1.5
+			factor = 2.5
 			has_global_modifier_value = {
 				which = cavalry_power
-				value = 0.3
+				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -13899,7 +14629,7 @@ dst_policy_480 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
@@ -13942,7 +14672,11 @@ dst_policy_482 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = conqueror_personality
+		}
 	}
 }
 
@@ -13963,12 +14697,12 @@ dst_policy_483 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = infantry_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -13992,14 +14726,12 @@ dst_policy_484 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { trade_income_percentage = 0.1 }
-		}
-		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.2
+			NOT = {
+				trade_income_percentage = 0.1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -14007,11 +14739,15 @@ dst_policy_484 = {
 		}
 		modifier = {
 			factor = 1.5
-			trade_income_percentage = 0.4
+			trade_income_percentage = 0.45
 		}
 		modifier = {
-			factor = 1.5
-			trade_income_percentage = 0.5
+			factor = 1.25
+			trade_income_percentage = 0.6
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = entrepreneur_personality
 		}
 	}
 }
@@ -14034,7 +14770,21 @@ dst_policy_485 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
+		modifier = {
+			factor = 0
+			NOT = {
+				num_of_subjects = 1
+			}
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 3
+		}
+		modifier = {
+			factor = 1.5
+			num_of_subjects = 6
+		}
 	}
 }
 
@@ -14056,10 +14806,20 @@ dst_policy_486 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.9
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 1.25
+			navy_size = 60
+		}
+		modifier = {
+			factor = 1.25
+			ruler_has_personality = navigator_personality
 		}
 	}
 }
@@ -14082,11 +14842,18 @@ dst_policy_487 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -14113,11 +14880,18 @@ dst_policy_488 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { galley_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				galley_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -14144,25 +14918,23 @@ dst_policy_489 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = shock_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = bold_fighter_personality
 		}
 	}
 }
@@ -14206,25 +14978,17 @@ dst_policy_491 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = land_morale
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = land_morale
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = inspiring_leader_personality
 		}
 	}
 }
@@ -14269,25 +15033,17 @@ dst_policy_493 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = discipline
 				value = 0.1
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = discipline
-				value = 0.1
-			}
+			factor = 1.25
+			ruler_has_personality = strict_personality
 		}
 	}
 }
@@ -14310,10 +15066,12 @@ dst_policy_494 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.0
 		modifier = {
 			factor = 0
-			NOT = { vassal = 1 }
+			NOT = {
+				vassal = 1
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -14321,15 +15079,7 @@ dst_policy_494 = {
 		}
 		modifier = {
 			factor = 1.5
-			vassal = 3
-		}
-		modifier = {
-			factor = 1.5
 			vassal = 4
-		}
-		modifier = {
-			factor = 1.5
-			vassal = 5
 		}
 	}
 }
@@ -14352,25 +15102,23 @@ dst_policy_495 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -14432,25 +15180,16 @@ dst_policy_497 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -14472,7 +15211,19 @@ dst_policy_498 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.25
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.5
+			}
+		}
+		modifier = {
+			factor = 1.5
+			NOT = {
+				manpower_percentage = 0.25
+			}
+		}
 	}
 }
 
@@ -14494,11 +15245,18 @@ dst_policy_499 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0.8
 		modifier = {
 			factor = 0
-			NOT = { navy_size = 20 }
-			NOT = { heavy_ship_fraction = 0.25 }
+			NOT = {
+				navy_size = 20
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				heavy_ship_fraction = 0.25
+			}
 		}
 		modifier = {
 			factor = 1.5
@@ -14524,12 +15282,18 @@ dst_policy_500 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
+		}
+		modifier = {
+			factor = 1.25
 			has_global_modifier_value = {
 				which = artillery_power
-				value = 0.3
+				value = 0.2
 			}
 		}
 	}
@@ -14575,25 +15339,23 @@ dst_policy_502 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2.0
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
+			factor = 0.5
+			NOT = {
+				mil_tech = 16
+			}
 		}
 		modifier = {
-			factor = 1.5
+			factor = 1.25
 			has_global_modifier_value = {
 				which = fire_damage
 				value = 0.2
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = fire_damage
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = tactical_genius_personality
 		}
 	}
 }
@@ -14616,7 +15378,7 @@ dst_policy_503 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.75
 	}
 }
 
@@ -14638,25 +15400,16 @@ dst_policy_504 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 1.5
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
+			factor = 1.25
+			NOT = {
+				mil_tech = 16
 			}
 		}
 		modifier = {
-			factor = 1.5
-			is_at_war = yes
-			has_global_modifier_value = {
-				which = shock_damage_received
-				value = 0.2
-			}
+			factor = 1.25
+			ruler_has_personality = careful_personality
 		}
 	}
 }
@@ -14700,7 +15453,7 @@ dst_policy_506 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 0
 	}
 }
 
